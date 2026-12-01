@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="so">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b2a5b">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Hagaha Cimrada iyo Xajka - Umrah and Hajj guide in Somali and English">
+<title>Hagaha Cimrada iyo Xajka</title>
+<!-- Google Fonts: only external dependency -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Atkinson+Hyperlegible:wght@400;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
+<style>
+/* ===== Colours (light + dark) ===== */
+:root{--green:#0b2a5b;--green2:#1d5fd1;--gold:#2a6fe0;--bg:#ffffff;--soft:#f1f6fd;--text:#0f1b2e;--muted:#4b5b73;--line:#d9e3f2;--card:#ffffff}
+[data-theme=dark]{--green:#8ab8ff;--green2:#5b95f0;--gold:#4d8dff;--bg:#0a1424;--soft:#101d33;--text:#eaf1fc;--muted:#a3b4cc;--line:#22355a;--card:#0e1a2e}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:96px}
+body{margin:0;background:var(--bg);color:var(--text);font:1.25rem/1.7 "Atkinson Hyperlegible",system-ui,sans-serif}
+h1,h2,h3{font-family:"Plus Jakarta Sans",system-ui,sans-serif;color:var(--green);line-height:1.3}
+h2{font-size:clamp(1.9rem,4vw,2.7rem);letter-spacing:-.02em;margin:0 0 .5rem}
+a{color:var(--green2)}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.skip{position:absolute;left:-999px}.skip:focus{left:8px;top:8px;background:#fff;padding:8px;z-index:99}
+section{padding:4.5rem 1.2rem;max-width:1040px;margin:auto}
+.alt{background:var(--soft);box-shadow:0 0 0 100vmax var(--soft);clip-path:inset(0 -100vmax)}
+.lead{color:var(--muted);margin:.2rem 0 1.4rem}
+/* ===== Sticky nav ===== */
+header{position:sticky;top:0;z-index:50;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+nav .brand{font:800 1.15rem "Plus Jakarta Sans",sans-serif;color:var(--green);margin-right:.6rem}
+nav{display:flex;gap:.2rem;align-items:center;overflow-x:auto;padding:.3rem .6rem;white-space:nowrap}
+nav a{color:var(--text);text-decoration:none;padding:.5rem .8rem;border-radius:8px;font-size:.95rem}
+nav a:hover{background:var(--soft);color:var(--green2)}
+nav .sp{flex:1}
+nav button{background:transparent;color:var(--text);border:1px solid var(--line);border-radius:20px;padding:.4rem .7rem;font:inherit;font-size:.9rem;cursor:pointer}
+/* ===== Floating pill menu ===== */
+header{position:fixed;top:12px;left:0;right:0;z-index:60;background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0;padding:0 .8rem;pointer-events:none}
+nav{pointer-events:auto;position:relative;isolation:isolate;max-width:1040px;margin:auto;padding:.45rem .6rem .45rem 1.1rem;border-radius:60px;overflow:visible;box-shadow:0 10px 40px rgba(11,42,91,.18);border:1px solid var(--line);gap:.15rem}
+nav::before{content:"";position:absolute;inset:0;border-radius:inherit;background:var(--bg);background:color-mix(in srgb,var(--bg) 92%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);z-index:-1}
+nav .brand,nav button{position:relative;z-index:2}
+.links{display:flex;gap:.1rem}
+nav a.on{background:var(--green2);color:#fff}[data-theme=dark] nav a.on{color:#07101f}
+.mb{display:none;font-size:1.2rem!important;margin-left:.2rem}
+@media(max-width:1099px){
+ .mb{display:inline-block}.links{display:none}
+ .links.open{display:flex;flex-direction:column;justify-content:flex-start;gap:.3rem;position:fixed;top:0;left:0;right:0;bottom:0;width:100%;height:100vh;height:100dvh;overflow-y:auto;z-index:1;background:var(--bg);padding:6rem 2rem 2rem}
+ .links.open a{font:800 1.9rem "Plus Jakarta Sans",sans-serif;padding:.7rem 1rem;border-radius:16px}
+}
+/* ===== Hero ===== */
+.hero{background:radial-gradient(circle at 85% 10%,#2a6fe0 0,transparent 45%),linear-gradient(160deg,#0b2a5b,#0a1f45);color:#fff;max-width:none;padding:8rem 1.2rem 6rem;box-shadow:none;clip-path:none}
+.hin{max-width:1040px;margin:auto;display:grid;gap:2.5rem;align-items:center}
+@media(min-width:820px){.hin{grid-template-columns:1.35fr 1fr}}
+.facts{display:grid;gap:.8rem}.facts div{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:1rem 1.3rem;display:flex;align-items:center;gap:1rem}
+.facts b{font:800 2.2rem "Plus Jakarta Sans",sans-serif;color:#9cc2ff;min-width:5.5rem}
+#tools{padding-top:0;padding-bottom:1rem}
+.tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1rem;margin-top:-4.5rem;position:relative}
+.tc{display:block;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.3rem;text-decoration:none;color:var(--muted);box-shadow:0 10px 30px rgba(11,42,91,.12)}
+.tc b{display:block;font:800 1.2rem "Plus Jakarta Sans",sans-serif;color:var(--green)}.tc:hover{border-color:var(--gold)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.4rem}
+#umrah,#list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,400px),1fr));gap:1rem;align-items:start}
+#umrah details{margin:0}
+#bform{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:0 1.2rem}
+summary{display:flex;align-items:center;gap:.8rem}summary::after{content:"+";margin-left:auto;font-size:1.6rem;color:var(--gold)}details[open]>summary::after{content:"−"}summary::-webkit-details-marker{display:none}
+.num{flex:none;width:2.2rem;height:2.2rem;border-radius:50%;background:var(--green2);color:#fff;display:grid;place-items:center;font-size:1rem}
+[data-theme=dark] .num{color:#07101f}
+.hero h1{color:#fff;font-size:clamp(2.3rem,6vw,3.8rem);letter-spacing:-.03em;margin:.4rem 0}
+.hero .bismi{font-family:Amiri,serif;font-size:2rem;color:#cfe1ff}
+.hero p{max-width:34rem;margin:.6rem 0 1.8rem;font-size:1.15rem}
+.big{display:inline-block;margin:.3rem .6rem .3rem 0;padding:.9rem 2.2rem;font-size:1.2rem;font-weight:700;border-radius:40px;text-decoration:none;min-width:11rem}
+.big.g{background:#2a6fe0;color:#fff}.big.w{background:#fff;color:#0f4a36}
+.hero .lnk{color:#cfe1ff}
+/* ===== Cards (details) ===== */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;box-shadow:0 2px 12px rgba(11,42,91,.07);margin:.7rem 0}
+details[open]{border-color:var(--gold)}
+summary{cursor:pointer;padding:1rem 1.1rem;font-weight:700;font-size:1.1rem;color:var(--green)}
+details>div{padding:0 1.1rem 1.1rem}
+.ar{font-family:Amiri,serif;font-size:1.9rem;line-height:2.1;direction:rtl;text-align:right;color:var(--text);margin:.3rem 0}
+.tr{font-style:italic;color:var(--muted)}
+.dua{background:var(--soft);border-radius:10px;padding:.8rem 1rem;margin-top:.8rem}
+.cp{background:var(--green2);color:#fff;border:0;border-radius:8px;padding:.45rem .9rem;font:inherit;font-size:.9rem;cursor:pointer;margin-top:.4rem}
+[data-theme=dark] .cp,[data-theme=dark] .badge{color:#07101f}
+/* ===== Timeline ===== */
+.tl{border-left:4px solid var(--gold);margin-left:.6rem;padding-left:1rem}
+.tl details{margin:1rem 0;position:relative}.tl details::before{content:"";position:absolute;left:calc(-1rem - 9px);top:1.35rem;width:14px;height:14px;border-radius:50%;background:var(--gold);border:3px solid var(--bg)}
+.badge{display:inline-block;background:var(--green2);color:#fff;border-radius:20px;padding:.05rem .7rem;font-size:.85rem;margin-right:.5rem}
+/* ===== Forms ===== */
+input,textarea{width:100%;font:inherit;padding:.7rem .8rem;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text)}
+label{display:block;margin:.8rem 0 .2rem;font-weight:700}
+.bar{height:16px;background:var(--line);border-radius:10px;overflow:hidden;margin:.6rem 0 1rem}
+.bar i{display:block;height:100%;width:0;background:var(--gold);transition:width .3s}
+.chk{display:flex;gap:.7rem;align-items:center;padding:.45rem 0}
+.chk input{width:26px;height:26px;flex:none;accent-color:var(--green2)}
+.total{font-size:1.8rem;font-weight:800;background:#0b2a5b;color:#fff;border-radius:18px;padding:1.2rem 1.5rem;margin-top:1.2rem}
+.btn{background:var(--green2);color:#fff;border:0;border-radius:10px;padding:.7rem 1.4rem;font:inherit;font-weight:700;cursor:pointer}
+[data-theme=dark] .btn{color:#07101f}
+.note{background:#0b2a5b;color:#fff;text-align:center;padding:2rem 1rem 1rem;font-weight:700}
+footer{background:#0b2a5b;text-align:center;color:#9fb4d6;padding:0 1rem 2rem;font-size:.9rem}
+.hide{display:none}
+/* ===== Responsive + accessibility (phones, tablets, laptops, big screens) ===== */
+button,.btn,.cp,summary,.chk{min-height:48px}
+nav button{min-height:40px}
+.ar{font-size:clamp(1.6rem,5.5vw,2.1rem);overflow-wrap:anywhere}
+.tr,p,summary{overflow-wrap:anywhere}
+img,svg{max-width:100%}
+select{font:inherit;padding:.6rem .8rem;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--text);min-height:48px}
+.cur{display:flex;gap:.8rem;align-items:center;flex-wrap:wrap;margin-bottom:1rem}.cur label{margin:0}
+.hero p.hint{font-size:1rem;margin:.2rem 0 1rem;color:#cfe1ff}
+.top{position:fixed;right:1rem;bottom:max(1rem,env(safe-area-inset-bottom));width:52px;height:52px;min-height:0;border-radius:50%;border:0;background:var(--green2);color:#fff;font-size:1.4rem;box-shadow:0 6px 20px rgba(0,0,0,.25);cursor:pointer;display:none;z-index:40}
+.top.show{display:block}[data-theme=dark] .top{color:#07101f}
+@media(max-width:560px){section{padding:3.5rem 1rem}.big{display:block;margin:.5rem 0;text-align:center}.hero{padding-top:7rem}.tools{margin-top:-4rem}.facts b{font-size:1.8rem;min-width:4.2rem}}
+@media(max-width:360px){nav .brand{display:none}nav button{padding:.4rem .5rem}}
+@media(min-width:1400px){html{font-size:112.5%}}
+@media(pointer:coarse){.links.open a{padding:.9rem 1rem}}
+@media(prefers-contrast:more){:root{--line:#7a8aa3}}
+/* ===== Menu: keep every item separate and never overlapping ===== */
+nav a,nav button{white-space:nowrap;flex:none}
+nav a{padding:.5rem .75rem}
+.links{gap:.3rem}
+nav .brand{padding:.3rem .9rem .3rem 0;margin-right:.5rem;border-right:1px solid var(--line)}
+nav button{margin-left:.25rem}
+.links.open a{border-bottom:1px solid var(--line)}
+.mo main,.mo .note,.mo footer,.mo .top{visibility:hidden}
+/* ===== Premium polish ===== */
+.hero{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88' viewBox='0 0 80 80'%3E%3Cpath d='M40 4l10 22 22-10-10 22 22 10-22 10 10 22-22-10-10 22-10-22-22 10 10-22-22-10 22-10-10-22 22 10z' fill='none' stroke='%23fff' stroke-opacity='.08' stroke-width='1.2'/%3E%3C/svg%3E"),radial-gradient(circle at 88% 8%,rgba(60,130,255,.55) 0,transparent 42%),radial-gradient(circle at 5% 100%,rgba(42,111,224,.35) 0,transparent 40%),linear-gradient(160deg,#0b2a5b,#071a3a);border-radius:0 0 56px 56px}
+.hero .bismi{font-size:clamp(2rem,5vw,2.8rem);color:#9cc2ff}
+.hero h1{font-weight:800;line-height:1.08}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+.hin>div>*,.facts div{animation:rise .7s cubic-bezier(.2,.7,.2,1) both}
+.hin>div>*:nth-child(2){animation-delay:.08s}.hin>div>*:nth-child(3){animation-delay:.16s}.hin>div>*:nth-child(n+4){animation-delay:.24s}
+.facts div:nth-child(1){animation-delay:.2s}.facts div:nth-child(2){animation-delay:.3s}.facts div:nth-child(3){animation-delay:.4s}
+.facts div{background:rgba(255,255,255,.07);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.big.g{background:linear-gradient(135deg,#3b82f6,#1d5fd1);box-shadow:0 10px 28px rgba(42,111,224,.5)}
+.big.w{box-shadow:0 10px 28px rgba(0,0,0,.2)}
+.big{transition:transform .2s}.big:hover{transform:translateY(-3px)}
+.ic{display:grid;place-items:center;width:50px;height:50px;border-radius:15px;background:linear-gradient(135deg,#3b82f6,#0b2a5b);color:#fff;margin-bottom:.9rem}
+.tc{transition:transform .2s,box-shadow .2s,border-color .2s}.tc:hover{transform:translateY(-5px);box-shadow:0 18px 40px rgba(11,42,91,.2)}
+h2::after{content:"";display:block;width:60px;height:4px;border-radius:4px;background:linear-gradient(90deg,var(--gold),transparent);margin-top:.7rem}
+.lead{font-size:1.1rem;max-width:44rem}
+details{transition:box-shadow .2s,border-color .2s}details:hover{box-shadow:0 8px 28px rgba(11,42,91,.14)}
+details[open]{background:linear-gradient(180deg,var(--card),var(--soft))}
+summary{font-family:"Plus Jakarta Sans",system-ui,sans-serif;font-weight:700}
+.num{width:2.6rem;height:2.6rem;background:linear-gradient(135deg,#3b82f6,#0b2a5b);font-weight:800}
+.dua{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:16px}
+.ar{color:var(--green)}
+.tl{border-left:3px solid var(--line)}
+.bar{height:14px}.bar i{background:linear-gradient(90deg,#3b82f6,#1d5fd1)}
+.total{background:linear-gradient(135deg,#0b2a5b,#1d5fd1);box-shadow:0 14px 34px rgba(11,42,91,.3)}
+input:focus,textarea:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 4px rgba(42,111,224,.2);outline:0}
+.card{box-shadow:0 2px 12px rgba(11,42,91,.06)}
+.note{background:linear-gradient(160deg,#0b2a5b,#071a3a)}footer{background:#071a3a}
+@media(prefers-reduced-motion:reduce){.hin>div>*,.facts div{animation:none}.tc,.big,details{transition:none}}
+/* ===== Print: checklist only ===== */
+@media print{header,section:not(#liiska),.note,footer,.np{display:none!important}body{background:#fff;color:#000;font-size:14px}details{break-inside:avoid}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar i{transition:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main" data-k="skip">Gudub</a>
+
+<!-- ===== Sticky navigation ===== -->
+<header><nav aria-label="Menu">
+ <a class="brand" href="#home">Hagaha</a>
+ <div class="links" id="links">
+  <a href="#home" data-k="n_home">Guriga</a>
+  <a href="#cimrada" data-k="n_u">Cimrada</a>
+  <a href="#xajka" data-k="n_h">Xajka</a>
+  <a href="#duco" data-k="n_d">Duco</a>
+  <a href="#liiska" data-k="n_l2">Liiska</a>
+  <a href="#kharash" data-k="n_b">Kharash</a>
+  <a href="#faq" data-k="n_f">Su'aalo</a>
+  <a href="#xiriir" data-k="n_c">Xiriir</a>
+ </div>
+ <span class="sp"></span>
+ <button id="langBtn" aria-label="Language">EN</button>
+ <button id="fsBtn" aria-label="Text size / Weyneynta qoraalka">Aa</button>
+ <button id="themeBtn" aria-label="Light / Dark">◐</button>
+ <button id="menuBtn" class="mb" aria-expanded="false" aria-controls="links" aria-label="Menu">☰</button>
+</nav></header>
+
+<main id="main">
+<!-- ===== 1. Home ===== -->
+<section id="home" class="hero"><div class="hin">
+ <div>
+  <div class="bismi" lang="ar" dir="rtl">بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ</div>
+  <h1 data-k="h_t">Hagaha Cimrada iyo Xajka</h1>
+  <p data-k="h_p">Soo dhawoow.</p>
+  <p class="hint" data-k="h_help"></p>
+  <p class="hint" id="hj"></p>
+  <a class="big g" href="#cimrada" data-k="n_u">Cimrada</a>
+  <a class="big w" href="#xajka" data-k="n_h">Xajka</a>
+  <p><a class="lnk" href="#liiska" data-k="h_l">Fiiri liiska qalabka »</a></p>
+ </div>
+ <aside class="facts">
+  <div><b>7</b><span data-k="f1">Wareeg oo Tawaaf ah</span></div>
+  <div><b>7</b><span data-k="f2">Socod oo Sa'i ah</span></div>
+  <div><b>8-13</b><span data-k="f3">Dhul Xijjah (Xajka)</span></div>
+ </aside></div></section>
+<section id="tools"><div class="tools">
+ <a class="tc" href="#duco"><i class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5a2 2 0 012-2h12v16H6a2 2 0 00-2 2V5zM18 19v2H6"/></svg></i><b data-k="n_d">Duco</b><span data-k="t_d"></span></a>
+ <a class="tc" href="#liiska"><i class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6h11M9 12h11M9 18h11M3.5 6l1.5 1.5L7 5M3.5 12l1.5 1.5L7 11M3.5 18l1.5 1.5L7 17"/></svg></i><b data-k="n_l">Liiska</b><span data-k="t_l"></span></a>
+ <a class="tc" href="#kharash"><i class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 7h8M8 12h2M12 12h2M8 16h2M12 16h4"/></svg></i><b data-k="n_b">Kharash</b><span data-k="t_b"></span></a>
+ <a class="tc" href="#faq"><i class="ic" aria-hidden="true"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-.8.6-1.5 1-1.5 2M12 17h.01"/></svg></i><b data-k="n_f">Su'aalo</b><span data-k="t_f"></span></a>
+</div></section>
+
+<!-- ===== 2. Umrah ===== -->
+<section id="cimrada">
+ <h2 data-k="n_u">Cimrada</h2>
+ <p class="lead" data-k="u_lead">Tillaabooyinka Cimrada oo is-xigta. Taabo kaarka si aad u aragto faahfaahinta.</p>
+ <div id="umrah"></div>
+</section>
+
+<!-- ===== 3. Hajj + timeline ===== -->
+<section id="xajka">
+ <h2 data-k="n_h">Xajka</h2>
+ <p class="lead" data-k="x_lead">Maalmaha Xajka, 8da ilaa 13ka Dhul Xijjah. Waqtiyada iyo faahfaahinta gaarka ah la tasho culimada.</p>
+ <div class="tl" id="hajj"></div>
+</section>
+
+<!-- ===== 4. Duas + search ===== -->
+<section id="duco" class="alt">
+ <h2 data-k="n_d">Duco</h2>
+ <label for="q" data-k="s_l">Raadi duco ama su'aal</label>
+ <input id="q" type="search" data-ph="s_p" placeholder="Tusaale: Talbiyah, Safa, haween...">
+ <p class="lead" id="cnt"></p>
+ <div id="duas"></div>
+</section>
+
+<!-- ===== 5. Packing checklist ===== -->
+<section id="liiska">
+ <h2 data-k="n_l">Liiska Qalabka</h2>
+ <div class="bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="pb"><i id="pbi"></i></div>
+ <p id="pt" class="lead"></p>
+ <div id="list"></div>
+ <p class="np"><button class="btn" onclick="print()" data-k="print">Daabac liiska</button>
+ <button class="btn" id="reset" style="background:var(--muted)" data-k="reset">Tirtir calaamadaha</button></p>
+</section>
+
+<!-- ===== 6. Budget calculator ===== -->
+<section id="kharash" class="alt">
+ <h2 data-k="n_b">Kharash Xisaabiye</h2>
+ <p class="lead" data-k="b_lead">Geli qiyaasta (USD) si aad u aragto wadarta.</p>
+ <div class="cur"><label for="cur" data-k="b_cur">Lacagta</label><select id="cur"></select></div>
+ <div id="bform"></div>
+ <div class="total" aria-live="polite"><span data-k="b_t">Wadarta:</span> <span id="bcur2">USD</span> <span id="btot">0</span></div>
+</section>
+
+<!-- ===== 7. FAQ ===== -->
+<section id="faq">
+ <h2 data-k="n_f">Su'aalo Badan</h2>
+ <div id="faqs"></div>
+</section>
+
+<!-- ===== 8. Contact (front-end only) ===== -->
+<section id="xiriir" class="alt">
+ <h2 data-k="n_c">Xiriir</h2>
+ <form id="cf">
+  <label for="cn" data-k="c_n">Magacaaga</label><input id="cn" required>
+  <label for="ce" data-k="c_e">Email</label><input id="ce" type="email" required>
+  <label for="cm" data-k="c_m">Fariintaada</label><textarea id="cm" rows="4" required></textarea>
+  <p><button class="btn" type="submit" data-k="c_s">Dir</button></p>
+  <p id="cok" class="hide" role="status" data-k="c_ok">Mahadsanid! (Foomkani waa tusaale; xogta laguma dirin.)</p>
+ </form>
+</section>
+</main>
+
+<div class="note" data-k="disc">Fadlan la tasho culimo aad ku kalsoon tahay si aad u hubiso xukunnada gaarka ah.</div>
+<footer>© Hagaha Cimrada iyo Xajka</footer>
+
+<button class="top" id="top" aria-label="Top / Kor">↑</button>
+<script>
+/* ===== UI text (Somali / English) ===== */
+const UI={
+skip:["Gudub","Skip to content"],n_l2:["Liiska","Packing"],h_help:["Taabo kaar kasta si aad u furto. Badhanka Aa wuxuu weyneeyaa qoraalka.","Tap any card to open it. The Aa button makes the text bigger."],b_cur:["Lacagta","Currency"],f1:["Wareeg oo Tawaaf ah","Rounds of Tawaf"],f2:["Socod oo Sa'i ah","Laps of Sa'i"],f3:["Dhul Xijjah (Xajka)","Dhul Hijjah (Hajj)"],t_d:["Raadi ducooyinka oo koobi","Search and copy duas"],t_l:["Calaamadee qalabkaaga","Tick off your packing"],t_b:["Xisaabi kharashkaaga","Calculate your costs"],t_f:["Jawaabo su'aalaha badan","Answers to common questions"],n_home:["Guriga","Home"],n_u:["Cimrada","Umrah"],n_h:["Xajka","Hajj"],n_d:["Duco","Duas"],n_l:["Liiska Qalabka","Packing list"],n_b:["Kharash","Budget"],n_f:["Su'aalo","FAQ"],n_c:["Xiriir","Contact"],
+h_t:["Hagaha Cimrada iyo Xajka","Umrah and Hajj Guide"],
+h_p:["Soo dhawoow. Hagahan wuxuu kuu sharaxayaa tillaabooyinka Cimrada iyo Xajka si fudud oo is-xigta.","Welcome. This guide explains the steps of Umrah and Hajj simply and in order."],
+h_l:["Fiiri liiska qalabka »","See the packing list »"],
+u_lead:["Tillaabooyinka Cimrada oo is-xigta. Taabo kaarka si aad u aragto faahfaahinta.","The steps of Umrah in order. Tap a card for details."],
+x_lead:["Maalmaha Xajka, 8da ilaa 13ka Dhul Xijjah. Waqtiyada iyo faahfaahinta gaarka ah la tasho culimada.","The days of Hajj, 8th to 13th Dhul Hijjah. Ask scholars about exact timings and special cases."],
+s_l:["Raadi duco ama su'aal","Search duas or questions"],s_p:["Tusaale: Talbiyah, Safa, haween...","e.g. Talbiyah, Safa, women..."],
+print:["Daabac liiska","Print list"],reset:["Tirtir calaamadaha","Clear ticks"],
+b_lead:["Geli qiyaasta (USD) si aad u aragto wadarta.","Enter estimates (USD) to see the total."],b_t:["Wadarta:","Total:"],
+c_n:["Magacaaga","Your name"],c_e:["Email","Email"],c_m:["Fariintaada","Your message"],c_s:["Dir","Send"],
+c_ok:["Mahadsanid! (Foomkani waa tusaale; xogta laguma dirin.)","Thank you! (This form is a demo; nothing was sent.)"],
+disc:["Fadlan la tasho culimo aad ku kalsoon tahay si aad u hubiso xukunnada gaarka ah.","Please consult scholars you trust to confirm specific rulings."],
+copy:["Koobi","Copy"],copied:["La koobiyeeyay ✓","Copied ✓"],found:["La helay:","Found:"],
+done:["la buuxiyey","done"],lbl_tr:["Higaadin:","Transliteration:"]};
+
+/* ===== Duas: Arabic, transliteration, meaning ===== */
+const DUAS=[
+{ar:"لَبَّيْكَ اللَّهُمَّ عُمْرَةً",tr:"Labbayk Allahumma 'umrah",so:"Waan kuu jawaabay Ilaahayow, Cimro ayaan ku niyoonayaa.",en:"Here I am, O Allah, for Umrah."},
+{ar:"لَبَّيْكَ اللَّهُمَّ لَبَّيْكَ، لَبَّيْكَ لَا شَرِيكَ لَكَ لَبَّيْكَ، إِنَّ الْحَمْدَ وَالنِّعْمَةَ لَكَ وَالْمُلْكَ، لَا شَرِيكَ لَكَ",tr:"Labbayk Allahumma labbayk, labbayka la sharika laka labbayk, innal-hamda wan-ni'mata laka wal-mulk, la sharika lak",so:"Waan kuu jawaabay Ilaahayow, waan kuu jawaabay. Waan kuu jawaabay, shariik ma lihid. Mahad, nicmo iyo mulku adigaa leh, shariik ma lihid.",en:"Here I am, O Allah, here I am. You have no partner, here I am. Praise, favour and sovereignty are Yours. You have no partner."},
+{ar:"بِسْمِ اللَّهِ وَاللَّهُ أَكْبَرُ",tr:"Bismillahi wallahu akbar",so:"Magaca Allaah, Allaah waa ugu weyn yahay. (Marka Dhagaxa Madow la hor yimaado.)",en:"In the name of Allah, Allah is the Greatest. (At the Black Stone.)"},
+{ar:"رَبَّنَا آتِنَا فِي الدُّنْيَا حَسَنَةً وَفِي الْآخِرَةِ حَسَنَةً وَقِنَا عَذَابَ النَّارِ",tr:"Rabbana atina fid-dunya hasanah wa fil-akhirati hasanah wa qina 'adhaban-nar",so:"Rabbigayaow, naga sii adduunka wanaag, Aakhiro wanaag, oo naga ilaali cadaabka Naarta. (Inta u dhexaysa geeska Yamaaniga iyo Dhagaxa Madow.)",en:"Our Lord, give us good in this world and good in the Hereafter, and protect us from the Fire. (Between the Yemeni corner and the Black Stone.)"},
+{ar:"وَاتَّخِذُوا مِنْ مَقَامِ إِبْرَاهِيمَ مُصَلًّى",tr:"Wattakhidhu min maqami Ibrahima musalla",so:"Maqaamka Ibraahim ka dhig meel salaad. (Quraan 2:125)",en:"Take the Station of Ibrahim as a place of prayer. (Quran 2:125)"},
+{ar:"إِنَّ الصَّفَا وَالْمَرْوَةَ مِنْ شَعَائِرِ اللَّهِ، أَبْدَأُ بِمَا بَدَأَ اللَّهُ بِهِ",tr:"Innas-Safa wal-Marwata min sha'a'irillah, abda'u bima bada'allahu bih",so:"Safa iyo Marwa waa calaamooyinka Allaah. Waxaan ku bilaabayaa wixii Allaah ku bilaabay. (Marka aad Safa ku dhowaato)",en:"Safa and Marwa are among the symbols of Allah. I begin with what Allah began with. (Approaching Safa)"},
+{ar:"لَا إِلَهَ إِلَّا اللَّهُ وَحْدَهُ لَا شَرِيكَ لَهُ، لَهُ الْمُلْكُ وَلَهُ الْحَمْدُ وَهُوَ عَلَى كُلِّ شَيْءٍ قَدِيرٌ",tr:"La ilaha illallahu wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli shay'in qadir",so:"Ilaah xaq ah mid aan Allaah ahayn ma jiro, isagoo keliya, shariik ma leh. Mulku iyo mahadba isagaa leh, wuxuuna wax kasta karaa. (Safa, Marwa iyo Carafo)",en:"None has the right to be worshipped but Allah alone, with no partner. His is the dominion and the praise, and He is capable of all things. (Safa, Marwa, Arafah)"},
+{ar:"لَبَّيْكَ اللَّهُمَّ حَجًّا",tr:"Labbayk Allahumma hajjan",so:"Waan kuu jawaabay Ilaahayow, Xaj ayaan ku niyoonayaa.",en:"Here I am, O Allah, for Hajj."},
+{ar:"اللَّهُ أَكْبَرُ",tr:"Allahu akbar",so:"Allaah waa ugu weyn yahay. (Mid kasta oo dhagax ah oo Jamaraadka lagu tuuro)",en:"Allah is the Greatest. (With each pebble at the Jamarat)"},
+{ar:"اللَّهُمَّ افْتَحْ لِي أَبْوَابَ رَحْمَتِكَ",tr:"Allahummaf-tah li abwaba rahmatik",so:"Ilaahayow, iigu fur albaabbada naxariistaada. (Marka Masjidka la gelayo)",en:"O Allah, open for me the doors of Your mercy. (Entering the mosque)"},
+{ar:"سُبْحَانَ الَّذِي سَخَّرَ لَنَا هَذَا وَمَا كُنَّا لَهُ مُقْرِنِينَ وَإِنَّا إِلَى رَبِّنَا لَمُنْقَلِبُونَ",tr:"Subhanal-ladhi sakh-khara lana hadha wa ma kunna lahu muqrinin, wa inna ila Rabbina lamunqalibun",so:"Waa nafaqaysan yahay kan noo hoos keenay tan, innaguna awoodi mayno. Rabbigayagaanna waan ku noqonaynaa. (Duco safarka)",en:"Glory to Him who subjected this to us, and we could not have done it ourselves. To our Lord we shall return. (Travel dua)"}];
+
+/* ===== Umrah steps ===== */
+const U=[
+{t:["Ihraam iyo Niyyo","Ihram and Niyyah"],d:["Ka dhaq oo nadiifso jidhka, kadibna xiro Ihraamka. Ragga: laba go' oo aan tolnayn. Dumarka: dhar xishood leh. Meeqaatka ku niyoodo Cimrada. Markaad ku jirto Ihraam, waxaa laguu diidan yihiin waxyaabo gaar ah (tusaale: carfoonka cusub, dhaqaha timaha/ciddiyaha, ugaarsiga). Liiska faahfaahsan la tasho culimo.","Bathe and clean yourself, then put on Ihram. Men: two unstitched sheets. Women: modest clothing. Make your intention for Umrah at the Miqat. Certain things are forbidden in Ihram (e.g. new perfume, cutting hair or nails, hunting); ask scholars for the full list."],k:0},
+{t:["Talbiyah","Talbiyah"],d:["Ku celceli Talbiyah ilaa aad Kacbada gaarto oo aad Tawaafka bilaabayso. Ragga waxay dhawaaqaan cod sare, dumarkuna hoos.","Repeat the Talbiyah until you reach the Kaaba and begin Tawaf. Men say it aloud, women quietly."],k:1},
+{t:["Tawaaf","Tawaf"],d:["Kacbada ku wareeg toddoba wareeg, adigoo ka bilaabaya Dhagaxa Madow, Kacbaduna bidixdaada tahay. Wareeg kasta ku dhamee Dhagaxa Madow. Tawaafka waxaa looga baahan yahay daahir (wudu'). Ma jiro duco go'an oo qasab ah; waad dhahi kartaa waxaad rabto.","Circle the Kaaba seven times, starting from the Black Stone, with the Kaaba on your left. End each round at the Black Stone. Wudu' is required. No single dua is obligatory; you may say what you wish."],k:3},
+{t:["Salaadda Maqaam Ibraahim","Prayer at Maqam Ibrahim"],d:["Kadib Tawaafka, laba rakcadood ku tuko Maqaamka Ibraahim dhexdiisa ama gadaashiisa haddii suurtagal tahay; haddii dadku badan yihiin, meel kasta oo Masjidka ah waa ku filan tahay. Kadib biyo Samsam cab.","After Tawaf, pray two rakahs behind Maqam Ibrahim if possible; if crowded, anywhere in the mosque is fine. Then drink Zamzam."],k:4},
+{t:["Sa'i: Safa iyo Marwa","Sa'i: Safa and Marwa"],d:["Ka bilow Safa, u socod Marwa; tani waa hal. Marwa ka laabo Safa; tani waa laba. Waxay dhammaanaysaa toddobaad Marwa. Sa'iga ku dhamee Marwa.","Start at Safa and walk to Marwa (that is one), back to Safa (two), and finish the seventh at Marwa."],k:5},
+{t:["Xalq / Taqsiir","Halq / Taqsir"],d:["Ragga: timaha dhammaan xiir (Xalq, ka fadilsan) ama gaabi (Taqsiir). Dumarka: waxay gaabiyaan dhamaadka timahooda wax yar. Markaas Cimradu way dhammaatay, Ihraamkana waad ka baxdaa.","Men: shave the whole head (Halq, preferred) or trim (Taqsir). Women: trim a small amount from the ends of the hair. Umrah is then complete and you leave Ihram."],k:null}];
+
+/* ===== Hajj days ===== */
+const H=[
+{b:["8 Dhul Xijjah","8 Dhul Hijjah"],t:["Mina (Yawm at-Tarwiyah)","Mina (Tarwiyah Day)"],d:["Ihraam ku niyoodo Xaj (haddii aadan ku jirin), kadibna aad Mina. Halkaas ku tuko Duhur, Casar, Maqrib, Cishe iyo Subax; salaadaha afar-rakcadleyaasha waa la gaabiyaa.","Enter Ihram for Hajj (if not already) and go to Mina. Pray Dhuhr, Asr, Maghrib, Isha and Fajr there; four-rakah prayers are shortened."]},
+{b:["9 Dhul Xijjah","9 Dhul Hijjah"],t:["Carafo (Arafah)","Arafah"],d:["Maalinta ugu muhiimsan Xajka. Waxaa la joogaa Carafo ilaa qorrax-dhac. Duhur iyo Casar waa la isku soo wada tukadaa oo la gaabiyaa. Maalintan waxaa lagu badiyaa duco, dikri iyo Quraan. Xajka ma jiro la'aanteed joogista Carafo.","The most important day of Hajj. Stay in Arafah until sunset. Dhuhr and Asr are combined and shortened. Make plenty of dua, dhikr and Quran. There is no Hajj without standing at Arafah."]},
+{b:["Habeenka 10aad","Night of the 10th"],t:["Muzdalifah","Muzdalifah"],d:["Qorrax-dhaca kadib Carafo ka bax oo aad Muzdalifah. Maqrib iyo Cishe halkaas ku wada tuko. Subax ku tuko, Allaah ku xusuuso, kadibna ka bax. Dhagaxyada Jamaraadka halkan ka soo qaado ama meel kale. Hawl-wadeenada waxay kuu sheegayaan waqtiga ka bixitaanka; la tasho culimo xaaladaha gaarka ah.","After sunset leave Arafah for Muzdalifah. Pray Maghrib and Isha together. Pray Fajr, remember Allah, then depart. Collect pebbles here or elsewhere. Follow your group's departure guidance and ask scholars about special cases."]},
+{b:["10 Dhul Xijjah","10 Dhul Hijjah"],t:["Jamaraat, Qurbaan, Xalq, Tawaaf al-Ifaadah","Jamarat, Sacrifice, Halq, Tawaf al-Ifadah"],d:["Maalinta Ciidda. Tuur toddoba dhagax oo Jamrat al-Caqaba ah (Allahu akbar mid kasta). Kadib Qurbaan (Hadi) la xaree, timaha xiir ama gaabi, kadibna Tawaaf al-Ifaadah iyo Sa'i (haddii loo baahan yahay) samee. Isku-xigga waxaa laga yaabaa in la dabcio; la tasho hage kooxdaada.","Day of Eid. Throw seven pebbles at Jamrat al-Aqabah (Allahu akbar with each). Then the sacrifice (Hady), shave or trim, then Tawaf al-Ifadah and Sa'i (where required). The order may be flexible; follow your group's guidance."]},
+{b:["11 - 13 Dhul Xijjah","11 - 13 Dhul Hijjah"],t:["Maalmaha Tashriiq","Days of Tashreeq"],d:["Mina ku hay. Maalin kasta, Duhur kadib, tuur toddobo dhagax oo Jamrad kasta ah (yar, dhexe, weyn). Waad ka degdegi kartaa 12ka, ama waad dib u dhigi kartaa ilaa 13ka. Kahor ka bixitaanka Makka, Tawaaf al-Wadaac samee.","Stay in Mina. Each day after Dhuhr, throw seven pebbles at each Jamrah (small, middle, large). You may leave on the 12th or stay until the 13th. Before leaving Makkah, perform Tawaf al-Wada'."]}];
+
+/* ===== FAQ ===== */
+const F=[
+{q:["Khaladaadka caadiga ah maxay yihiin?","What are common mistakes?"],a:["Is-riixriixa iyo dadka dhaawaca; qofka kale ha dhibin. Ha u malaynin in ducooyin gaar ah qasab yihiin. Ha ka go'in kooxdaada. Ha iloobin xeerarka Ihraamka. Haddii aad shaki ku jirto, weydii culimo.","Avoid pushing and harming others. Do not assume specific duas are obligatory. Do not get separated from your group. Remember Ihram rules. If unsure, ask a scholar."]},
+{q:["Hage haweenka","Guidance for women"],a:["Dumarku waxay xiraan dhar xishood leh; wejiga iyo gacmaha lama dhegaha xiran Ihraamka. Haddii dumar ku jiraan xaalad dabiici ah (caado), waxay la tashan culimo sida Tawaafka loo maamulo. Mahram iyo xeerarka safarka waxaa lagu hubiyaa culimo iyo hay'adaha Xajka.","Women wear modest clothing. Regarding natural conditions such as menstruation, consult scholars about how Tawaf is handled. Mahram and travel requirements should be confirmed with scholars and Hajj authorities."]},
+{q:["Hage waayeelka","Guidance for elderly travelers"],a:["Dooro hoyga u dhow Masjidka. Ku nasa inta badan. Kursi-baabuur ayaa laga heli karaa Tawaafka iyo Sa'iga. Isla qaado qof ku caawiya. Qaado midab-garaynta (kaarka magaca, lambarka hoteelka).","Choose lodging near the Haram. Rest often. Wheelchairs are available for Tawaf and Sa'i. Travel with a helper. Carry an ID card with your hotel number."]},
+{q:["Talooyin caafimaad","Health tips"],a:["Biyo badan cab. Qorrax ka ilaali (koofiyad, mudlah). Maaskaro iyo gacmo-ka-nadiifiye isticmaal. La tasho dhakhtar kahor safarka oo qaado daawooyinkaaga. Tallaalada loo baahan yahay hubi.","Drink plenty of water. Protect yourself from the sun. Use masks and hand sanitiser. See a doctor before travel and carry your medicines. Check required vaccinations."]},
+{q:["Ma jiraa farqi Cimro iyo Xaj dhexdooda?","What is the difference between Umrah and Hajj?"],a:["Cimradu waa wakhti kasta la samayn karaa. Xajku wuxuu leeyahay maalmo go'an (8 ilaa 13 Dhul Xijjah) iyo Carafo.","Umrah can be done at any time. Hajj has fixed days (8th to 13th Dhul Hijjah) including Arafah."]}];
+
+/* ===== Packing list ===== */
+const P=[
+{c:["Dukumentiyada","Documents"],i:[["Baasaboor","Passport"],["Fiisaha","Visa"],["Tigidhka duullimaadka","Flight tickets"],["Xaqiijinta hoteelka","Hotel booking"],["Warqadaha tallaalka","Vaccination papers"]]},
+{c:["Dharka","Clothes"],i:[["Ihraam (ragga)","Ihram (men)"],["Dhar xishood leh","Modest clothing"],["Kabo raaxo leh","Comfortable sandals"],["Koofiyad / mudlah","Hat / umbrella"]]},
+{c:["Caafimaadka","Health"],i:[["Daawooyinka gaarka ah","Personal medicines"],["Maaskaro","Face masks"],["Gacmo-nadiifiye","Hand sanitiser"],["Kareem qorrax","Sunscreen"]]},
+{c:["Lacagta","Money"],i:[["Lacag caddaan ah","Cash"],["Kaarka bangiga","Bank card"],["Lacag sadaqo","Charity money"]]}];
+
+/* ===== Budget items ===== */
+const B=[["Duullimaad","Flight"],["Hoteel","Hotel"],["Cunto","Food"],["Gaadiid","Transport"],["Kuwo kale","Other"]];
+
+let lang="so";try{lang=localStorage.getItem("lang")||"so"}catch(e){}
+const L=x=>Array.isArray(x)?x[lang==="so"?0:1]:x;
+const T=k=>UI[k][lang==="so"?0:1];
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+
+/* Copy button helper */
+function copyTxt(i,btn){const d=DUAS[i],txt=d.ar+"\n"+d.tr+"\n"+L([d.so,d.en]);
+ const ok=()=>{btn.textContent=T("copied");setTimeout(()=>btn.textContent=T("copy"),1500)};
+ if(navigator.clipboard)navigator.clipboard.writeText(txt).then(ok);else{const a=document.createElement("textarea");a.value=txt;document.body.append(a);a.select();document.execCommand("copy");a.remove();ok()}}
+
+const duaHTML=i=>{const d=DUAS[i];return `<div class="dua"><div class="ar" lang="ar" dir="rtl">${d.ar}</div><div class="tr">${d.tr}</div><p>${L([d.so,d.en])}</p><button class="cp" onclick="copyTxt(${i},this)">${T("copy")}</button></div>`};
+
+/* Render everything */
+function render(){
+ document.documentElement.lang=lang;
+ document.querySelectorAll("[data-k]").forEach(e=>e.textContent=T(e.dataset.k));
+ document.querySelectorAll("[data-ph]").forEach(e=>e.placeholder=T(e.dataset.ph));
+ $("langBtn").textContent=lang==="so"?"EN":"SO";
+ $("umrah").innerHTML=U.map((s,i)=>`<details><summary><span class="num">${i+1}</span>${L(s.t)}</summary><div><p>${L(s.d)}</p>${s.k!==null?duaHTML(s.k):""}</div></details>`).join("");
+ $("hajj").innerHTML=H.map(h=>`<details><summary><span class="badge">${L(h.b)}</span>${L(h.t)}</summary><div><p>${L(h.d)}</p></div></details>`).join("");
+ renderSearch();renderList();renderBudget();
+}
+
+/* Search across duas and FAQ */
+function renderSearch(){
+ const q=$("q").value.trim().toLowerCase();
+ const dm=DUAS.map((d,i)=>i).filter(i=>(DUAS[i].tr+DUAS[i].so+DUAS[i].en+DUAS[i].ar).toLowerCase().includes(q));
+ const fm=F.filter(f=>(f.q.join()+f.a.join()).toLowerCase().includes(q));
+ $("duas").innerHTML=dm.map(i=>`<details ${q?"open":""}><summary>${L([DUAS[i].tr.split(",")[0],DUAS[i].tr.split(",")[0]])}</summary><div>${duaHTML(i)}</div></details>`).join("");
+ $("faqs").innerHTML=fm.map(f=>`<details ${q?"open":""}><summary>${L(f.q)}</summary><div><p>${L(f.a)}</p></div></details>`).join("");
+ $("cnt").textContent=q?`${T("found")} ${dm.length} duco, ${fm.length} su'aal`:"";
+}
+
+/* Checklist with saved progress */
+function renderList(){
+ const sv=store.get("pack",{});let tot=0,dn=0;
+ $("list").innerHTML=P.map((g,gi)=>`<div class="card"><h3>${L(g.c)}</h3>`+g.i.map((it,ii)=>{tot++;const id=gi+"-"+ii,c=sv[id];if(c)dn++;return `<label class="chk"><input type="checkbox" data-id="${id}" ${c?"checked":""}> ${L(it)}</label>`}).join("")+"</div>").join("");
+ const p=Math.round(dn/tot*100);$("pbi").style.width=p+"%";$("pb").setAttribute("aria-valuenow",p);$("pt").textContent=`${dn}/${tot} (${p}%) ${T("done")}`;
+}
+$("list").addEventListener("change",e=>{const s=store.get("pack",{});s[e.target.dataset.id]=e.target.checked;store.set("pack",s);renderList()});
+$("reset").onclick=()=>{store.set("pack",{});renderList()};
+
+/* Budget calculator */
+function renderBudget(){
+ const v=store.get("budget",{});
+ $("bform").innerHTML=B.map((b,i)=>`<label for="b${i}">${L(b)} (${cur()})</label><input id="b${i}" type="number" min="0" inputmode="decimal" value="${v[i]||""}">`).join("");
+ sumB();
+}
+function sumB(){let s=0;const v={};B.forEach((b,i)=>{const n=parseFloat($("b"+i).value)||0;v[i]=n||"";s+=n});store.set("budget",v);$("btot").textContent=s.toLocaleString();$("bcur2").textContent=cur()}
+$("bform").addEventListener("input",sumB);
+
+/* Controls */
+$("q").addEventListener("input",renderSearch);
+$("langBtn").onclick=()=>{lang=lang==="so"?"en":"so";try{localStorage.setItem("lang",lang)}catch(e){}render()};
+const setTheme=t=>{document.documentElement.dataset.theme=t;try{localStorage.setItem("theme",t)}catch(e){}};
+setTheme((()=>{try{return localStorage.getItem("theme")}catch(e){}})()||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light"));
+$("themeBtn").onclick=()=>setTheme(document.documentElement.dataset.theme==="dark"?"light":"dark");
+$("cf").onsubmit=e=>{e.preventDefault();$("cok").classList.remove("hide");e.target.reset()};
+/* Menu: hamburger overlay + highlight current section */
+const ln=$("links"),mb=$("menuBtn");
+const closeM=()=>{ln.classList.remove("open");mb.setAttribute("aria-expanded","false");mb.textContent="☰";document.body.style.overflow="";document.body.classList.remove("mo")};
+mb.onclick=()=>{const o=ln.classList.toggle("open");mb.setAttribute("aria-expanded",o);mb.textContent=o?"✕":"☰";document.body.style.overflow=o?"hidden":"";document.body.classList.toggle("mo",o)};
+ln.addEventListener("click",e=>{if(e.target.tagName==="A")closeM()});
+addEventListener("keydown",e=>{if(e.key==="Escape")closeM()});
+addEventListener("resize",()=>{if(innerWidth>1099)closeM()});
+const spy=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){ln.querySelectorAll("a").forEach(a=>a.classList.toggle("on",a.getAttribute("href")==="#"+e.target.id))}}),{rootMargin:"-40% 0px -55% 0px"});
+["home","cimrada","xajka","duco","liiska","kharash","faq","xiriir"].forEach(id=>spy.observe($(id)));
+/* Currency (users enter amounts in their own currency) */
+const cur=()=>$("cur").value;
+$("cur").innerHTML=["USD","EUR","GBP","CAD","AUD","SAR","AED","KES","ETB","SEK","NOK"].map(c=>`<option>${c}</option>`).join("");
+$("cur").value=store.get("cur","USD");
+$("cur").onchange=()=>{store.set("cur",cur());renderBudget()};
+/* Text size button: 100% / 115% / 130% */
+const fsz=[100,115,130];let fi=store.get("fs",0);
+const setFs=()=>{document.documentElement.style.fontSize=fsz[fi]+"%";store.set("fs",fi)};
+$("fsBtn").onclick=()=>{fi=(fi+1)%3;setFs()};setFs();
+/* Back-to-top button */
+addEventListener("scroll",()=>$("top").classList.toggle("show",scrollY>800),{passive:true});
+$("top").onclick=()=>scrollTo({top:0});
+/* Today's Hijri date (works offline, any country) */
+try{$("hj").textContent="Hijri: "+new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(new Date())}catch(e){}
+render();
+</script>
+</body>
+</html>
